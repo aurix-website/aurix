@@ -13,8 +13,41 @@ import { JournalPreview } from '@/components/sections/JournalPreview'
 import { FinalCTA } from '@/components/sections/FinalCTA'
 import type { Locale } from '@/lib/i18n/types'
 
-export function generateMetadata(): Metadata {
-  return { alternates: { languages: { tr: '/', en: '/en' } } }
+const TR_TITLE = 'AURIX Danışmanlık | Koçluk ve Kurumsal Gelişim Ekosistemi'
+const TR_DESCRIPTION =
+  'Bireysel koçluk, liderlik ve yönetici koçluğu, kariyer gelişimi ve kurumsal eğitimde uzman profesyonelleri buluşturan çok disiplinli gelişim ekosistemi.'
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: Locale }>
+}): Promise<Metadata> {
+  const { locale } = await params
+  const alternates = {
+    canonical: locale === 'en' ? '/en' : '/',
+    languages: { tr: '/', en: '/en' },
+  }
+
+  if (locale === 'en') return { alternates }
+
+  return {
+    title: { absolute: TR_TITLE },
+    description: TR_DESCRIPTION,
+    alternates,
+    openGraph: {
+      type: 'website',
+      locale: 'tr_TR',
+      siteName: 'AURIX Danışmanlık',
+      url: '/',
+      title: TR_TITLE,
+      description: TR_DESCRIPTION,
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: TR_TITLE,
+      description: TR_DESCRIPTION,
+    },
+  }
 }
 
 export default async function Home({ params }: { params: Promise<{ locale: Locale }> }) {

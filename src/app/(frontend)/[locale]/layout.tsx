@@ -7,6 +7,7 @@ import { Footer } from '@/components/Footer'
 import { WhatsAppFloatingButton } from '@/components/WhatsAppFloatingButton'
 import { ConsentManager } from '@/components/analytics/ConsentManager'
 import { LOCALES, type Locale } from '@/lib/i18n/types'
+import { SITE_URL } from '@/lib/site-config'
 
 const inter = Inter({
   subsets: ['latin', 'latin-ext'],
@@ -41,11 +42,13 @@ export async function generateMetadata({
   const { locale } = await params
   return locale === 'en'
     ? {
+        metadataBase: new URL(SITE_URL),
         title: { default: 'AURIX Consulting', template: '%s | AURIX Consulting' },
         description:
           'A multi-expert consulting ecosystem for professional growth, career clarity, and leadership transformation.',
       }
     : {
+        metadataBase: new URL(SITE_URL),
         title: { default: 'AURIX Danışmanlık', template: '%s | AURIX Danışmanlık' },
         description:
           'Profesyonel gelişim, kariyer netliği ve liderlik dönüşümü için çok uzmanlı danışmanlık ekosistemi.',
